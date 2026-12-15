@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Retainer Burn &amp; Scope-Creep Meter · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for small agencies in India and the Philippines: log work against each client's monthly retainer and the scope that was actually agreed, see live burn and a projection to month end, and get the change order for out-of-scope work drafted from the work log.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Retainer Burn &amp; Scope Creep <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agencies &amp; professional services · India and the Philippines</p>
+    <h1>Retainer burn and scope-creep meter for small agencies</h1>
+    <p class="lede">A retainer sold as forty hours and delivered as fifty-two costs a month's margin, and the month is usually closed before anybody notices. This logs the work against what was actually agreed, shows the burn while the month is still running, and drafts the change order from the work log itself.</p>
+    <div class="who">
+      <span class="pill">Agency owners and account managers</span>
+      <span class="pill">Rupees and pesos, to the paisa</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The problem</h2>
+    <p>Scope creep does not arrive as a decision. It arrives as a favour. The client asks for one landing page on a call, the account manager says yes because the relationship matters, and three weeks later it is a workstream that nobody sold, nobody priced and nobody logged against anything. The retainer absorbs it. The margin pays for it.</p>
+    <p>The arithmetic is not hard: hours contracted, hours used, hours left. Every agency owner can do it. The hard part is having it in front of you on the <em>fourteenth</em>, when the month can still be steered, rather than on the second of the following month, when it is a write-off and an awkward conversation.</p>
+
+    <h2>What it does</h2>
+
+    <p><strong>It burns a retainer against the calendar, not just against itself.</strong> Forty per cent of a retainer gone is fine on the twelfth and a problem on the fourth. Every client's month carries a projection: at the rate work is being logged, where will this month finish? A retainer that is inside its hours today but on pace to finish at 130 per cent is flagged <em>today</em>, which is the only moment the flag is worth anything.</p>
+
+    <p><strong>It separates two different failures that look the same on a timesheet.</strong> A retainer can run out because the agreed work grew, or because work nobody agreed to was done. The first is a conversation about the size of the retainer. The second is a change order. They need different answers, so the tool reports them as different numbers.</p>
+
+    <p><strong>It derives the creep from the agreement, not from a guess.</strong> Each retainer carries its scope written down as named inclusions — "monthly SEO report", "social calendar", "two rounds of revisions". Some carry an allowance, some are open-ended. Every line of the work log points at one of those inclusions, or at none. Two things then count as creep:</p>
+    <ul>
+      <li><strong>Unscoped work</strong> — time logged against no line of the agreement at all. The "could you just…" that became a project.</li>
+      <li><strong>Over-allowance work</strong> — a bounded inclusion that has gone past its ceiling. Two rounds of revisions were agreed; this is the fifth.</li>
+    </ul>
+    <p>Neither is the same as the retainer being over. A client can burn a retainer to the last minute entirely on work that was agreed, and a client can be well inside their hours while a fifth of the month went on things nobody sold them. The tool shows both, and it names the case that matters most: <em>the retainer went over, and the out-of-scope work alone accounts for the overage — the agreement would have held without it.</em></p>
+
+    <p><strong>It drafts the change order.</strong> Not a template with blanks. A draft with the figures already in it: the window, what the retainer covered, what was logged, each piece of out-of-scope work with the hours and what it prices at, the total, and whether the retainer is over as well. The awkward part of the conversation is already evidenced, from the work log, in a form the client can check against their own records. Price it at the rate on the card or at the rate actually agreed on the call.</p>
+
+    <p><strong>It handles the month that is not a whole month.</strong> A retainer that starts on the sixteenth is worth half a month, or a whole one, depending on what the contract says — and agencies split both ways, so the tool asks instead of assuming. Pro-rating is by calendar days. The projection then counts only the days the retainer was live: a retainer that started on the sixteenth is two days old on the seventeenth, not seventeen, and a projection that divided by seventeen would say everything was fine.</p>
+
+    <p><strong>It rolls unused time forward, if that is the deal.</strong> Rollover is off by default, on per client, with an optional cap on how much can carry. The month-by-month ledger shows the chain, because a carry-in figure means nothing on its own and everything beside the month it came from. An <em>over</em>-burn never carries forward as a debt: an overage is settled with a change order, not out of next month's hours.</p>
+
+    <h2>Who it's for</h2>
+    <p>Small agencies and professional-services firms in <strong>India</strong> and the <strong>Philippines</strong> that bill on monthly retainers: digital and creative agencies, SEO and performance shops, PR consultancies, design studios, bookkeeping and compliance practices, IT support and managed-service providers, architects and consultants.</p>
+    <p>The ones with five to thirty clients and no practice-management suite, where the person who notices the retainer is burning is also the person doing the work.</p>
+
+    <h2>A worked example</h2>
+    <p>Meridian Foods is on a forty-hour retainer at ₹2,500 an hour, with change orders at ₹3,500. The agreement names three things: a monthly SEO report with an eight-hour allowance, a social calendar with twelve, and account management with no ceiling. Rollover is on, capped at ten hours, and the client came in with ten hours carried over. By the fifteenth of November the log reads:</p>
+    <pre>3 Nov   8h    Monthly SEO report     October report
+5 Nov   6h    Social calendar        December calendar
+9 Nov   5h    (no scope item)        Landing page rebuild
+11 Nov  2h    Monthly SEO report     A second report they asked for
+12 Nov  1h30m (no scope item)        Trade show copy — already invoiced</pre>
+
+    <p>The tool reads that as:</p>
+    <pre>Available   50h    40h contracted + 10h rolled over (the cap forfeited the rest)
+Used        21h    22h 30m logged, less the 1h 30m already invoiced
+Burn        42.0%
+Projection  84.0%  at this rate, with 15 of 30 days gone
+Out of scope 7h    14.0% of the retainer, worth ₹24,500 at the change-order rate</pre>
+
+    <p>Two things in that are worth more than the burn percentage. First, the 1h 30m that was already invoiced on a signed change order does <strong>not</strong> come out of the retainer — the client paid for it separately, and charging it against the retainer as well would bill the same hour twice. Second, the seven hours out of scope are not one thing: five are a landing page rebuild that points at no line of the agreement, and two are an SEO report that went past its eight-hour allowance. The draft names them separately, because the client will recognise one and argue about the other.</p>
+
+    <p>And the headline the tool actually writes:</p>
+    <pre>Meridian Foods has used 21h of 50h in November 2026 (42.0% burned), including
+10h rolled over. With 15 of 30 days gone it is on pace to finish at 84.0%.
+7h of it is outside the agreed scope (14.0% of the retainer).</pre>
+
+    <h2>The arithmetic, and where it is honest</h2>
+
+    <h3>Money is never a float</h3>
+    <p>Every amount in this tool is an <code>int64</code> of minor units — paise for the rupee, centavos for the peso — from the moment it is parsed to the moment it is printed. Hourly rates are minor units per hour. Converting logged minutes to money rounds to the nearest minor unit with halves going away from zero, which is what an invoice clerk does by hand. A thousand hours at ₹9,999.99 comes to ₹9,999,990.00 exactly, and it is a test.</p>
+
+    <h3>Percentages are integers too</h3>
+    <p>Burn, projection and creep share are carried as basis points — hundredths of a per cent, as whole numbers — and formatted for display only. A retainer burned to the last minute reads 100.0 per cent; one minute past reads 100.0 per cent as well on the dial and is reported as <em>over</em> by the status, because the status is a comparison of minutes and not of a rounded percentage.</p>
+
+    <h3>What this tool does not claim to know</h3>
+    <p>There is <strong>no rate table, no benchmark, no industry average and no suggested price</strong> anywhere in this tool, and there is not going to be one. What an hour of your time is worth is yours; the tool asks for it and then does arithmetic with the figure you gave.</p>
+    <p>The two creep thresholds — mention it at five per cent of the retainer, raise a change order at ten — are <strong>this tool's own convention</strong>, labelled as one, and editable per client. Nothing sets them but your own judgement about a particular relationship.</p>
+    <p>Pro-rating a part month by calendar days is a convention too. It is the one most contracts use when they say anything at all, and the alternative — charging the part month in full — is a switch per client rather than an assumption.</p>
+
+    <h3>No tax, no compliance, no filing</h3>
+    <p>This is a margin tool, not a tax tool. It calculates <strong>no GST, no VAT, no withholding and no TDS</strong>, it cites no section of any revenue code, and it produces no document that goes to any authority. The change-order draft is a letter to your client with no terms, no signature block and no legal language in it, because those belong to your own contract, which this tool has not read. Have a professional look at anything that turns into an invoice.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o retainer-burn-scope-creep-meter .
+./retainer-burn-scope-creep-meter
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./retainer-burn-scope-creep-meter -addr 127.0.0.1:8137 -data ~/retainers.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Retainers &amp; scope</strong>: add a client, set the monthly hours or fee and the charge-out rate, then write down what the retainer covers, one line per inclusion. Writing the scope down is the whole exercise — a tool cannot tell you that something was out of scope if the agreement only exists in somebody's memory of a call.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your retainers, your scope, your work log and your rates. It is written with owner-only permissions, and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file.</p>
+    <p>The work log goes in and out as CSV, so this tool never becomes the only place the hours live. The columns are <code>date, client, scope, task, minutes, who, billed, note</code>; an <code>hours</code> column is read as hours and a <code>minutes</code> column as minutes. A row that cannot be used produces a warning naming the line <em>in your file</em>, and the rest still imports — a hand-kept timesheet always has a blank row or a total line in it somewhere, and refusing the whole file over one of them helps nobody.</p>
+    <p>Nothing leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any time-tracking or invoicing service.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>All clients, worst first</h3>
+        <p>One line per client: status, burn meter with the projection marked on it, hours available and used, what is left, what is out of scope and what it prices at. Over-burned clients first, then the ones on pace to go over.</p>
+      </div>
+      <div class="feat">
+        <h3>A projection, not just a percentage</h3>
+        <p>At the rate work is being logged, where does this month finish? Measured over the days the retainer was actually live, so a mid-month start does not flatter the number.</p>
+      </div>
+      <div class="feat">
+        <h3>Scope written down, and measured</h3>
+        <p>Named inclusions, with an optional allowance each. Work logged against none of them is unscoped; work past an allowance is over-allowance. Both are reported, separately.</p>
+      </div>
+      <div class="feat">
+        <h3>The change order, drafted</h3>
+        <p>Every figure from the work log, each piece of out-of-scope work priced, the total, and the retainer's own position. Priced at the card rate or at the rate you agreed on the call. Downloads as text.</p>
+      </div>
+      <div class="feat">
+        <h3>Hours retainers and fee retainers</h3>
+        <p>Contracted in hours a month or in money a month. The burn is read in the unit the contract is written in, because that is the number the client will quote back at you.</p>
+      </div>
+      <div class="feat">
+        <h3>Rollover with a cap</h3>
+        <p>Unused time carries forward, up to a cap you set. The month-by-month ledger shows the chain. An overage never carries forward as a debt.</p>
+      </div>
+      <div class="feat">
+        <h3>Part months, both ways</h3>
+        <p>A month the retainer starts or ends in is pro-rated by calendar days, or charged in full — per client, because contracts differ and the tool should not guess.</p>
+      </div>
+      <div class="feat">
+        <h3>Signed change orders stay out of the burn</h3>
+        <p>Work already invoiced separately is marked as such. It stays in the log so the history is whole, and it is left out of both the retainer burn and the creep, so nobody is asked to sign for it twice.</p>
+      </div>
+      <div class="feat">
+        <h3>Spreadsheet in and out</h3>
+        <p>The work log exports as CSV and comes back the same way, merging or replacing. The portfolio view exports too, for the Monday meeting.</p>
+      </div>
+    </div>
+
+    <h2>Where we stopped short</h2>
+
+    <details class="assumptions">
+      <summary>Every convention in this tool, and what it is based on</summary>
+      <p><strong>The creep thresholds — 5 per cent to mention, 10 per cent to raise.</strong> This tool's own convention, not anybody's standard. A twentieth of a retainer spent outside the agreement is worth a word at the next call; a tenth is worth a change order. Both are editable per client, and a loose, long-standing relationship should have different numbers from a new one.</p>
+      <p><strong>Pro-rating by calendar days.</strong> A convention. Working days would be defensible too and would give a different answer, but "working days" is not the same in Mumbai, Manila and a team that works Saturdays, so the tool does not pretend to know which days those are.</p>
+      <p><strong>Rollover accumulates up to a cap and is not bucketed by the month it came from.</strong> A contract that says "unused hours expire after one month" is modelled by setting the cap to one month's allowance. This is a deliberate shortcut and it is marked as one in the source; dated buckets would be the upgrade if a real contract needs hours to expire while a larger cap stays available.</p>
+      <p><strong>One retainer per client.</strong> A client with two separate agreements is entered as two clients, because that is how the invoices go out.</p>
+      <p><strong>Monthly periods only.</strong> A retainer is a monthly thing. A quarterly engagement is entered as three months.</p>
+      <p><strong>No currency conversion.</strong> An agency billing in rupees and pesos has no single total, and the portfolio view deliberately adds hours rather than money across clients. Adding the two currencies would be the one lie this tool could tell with a straight face.</p>
+      <p><strong>A work log line is capped at twenty-four hours.</strong> One person did not do forty hours on a Tuesday. A line longer than a day is refused and asked to be split across the days it was actually done, because a single enormous line makes every daily figure wrong.</p>
+      <p><strong>Nothing is inferred from a calendar, an email or a tracker.</strong> The tool knows what you typed in and nothing else. Work you did not log cannot appear, and a client whose scope is not written down has no scope to measure against — the tool says so rather than quietly counting everything as agreed.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a margin and planning aid.</strong> It is not an invoicing system, not an accounting system, not a time tracker with a timer in it, and not a contract. It calculates no tax of any kind and it files nothing with anybody.</p>
+      <p>Every figure it produces comes from your own work log, your own rates and your own written scope. A retainer wrongly entered stays wrong, work that was never logged is invisible, and a scope item nobody wrote down cannot be exceeded. The change-order draft is a starting point in your words to change, not a document to send unread — and what you can actually charge for work outside a retainer is a question for your contract and your professional advisers, not for this tool.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

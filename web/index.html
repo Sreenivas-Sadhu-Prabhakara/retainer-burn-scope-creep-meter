@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Retainer Burn &amp; Scope-Creep Meter · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Retainer Burn &amp; Scope Creep <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agencies &amp; professional services · India and the Philippines</p>
+    <h1>Retainer burn and scope-creep meter</h1>
+    <p class="lede">A retainer sold as forty hours and delivered as fifty-two costs a month's margin, and nobody finds out until the month is closed. Log the work against what was actually agreed, see the burn while the month is still running, and get the change order drafted for you.</p>
+    <div class="who">
+      <span class="pill">Agency owners and account managers</span>
+      <span class="pill">Rupees and pesos, to the paisa</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="period">Month <span class="hint">the retainer period being looked at</span></label>
+      <div class="inp"><input type="month" id="period"></div>
+    </div>
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today; the projection reads off this date</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="board" aria-pressed="true">All clients</button>
+    <button type="button" data-tab="client" aria-pressed="false">One client</button>
+    <button type="button" data-tab="log" aria-pressed="false">Log work</button>
+    <button type="button" data-tab="order" aria-pressed="false">Change order</button>
+    <button type="button" data-tab="clients" aria-pressed="false">Retainers &amp; scope</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── all clients ───────── -->
+  <section class="card panel" id="panel-board">
+    <h2>Which retainer needs dealing with before lunch?</h2>
+    <div class="counts" id="board-counts"></div>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board-table">
+        <thead>
+          <tr>
+            <th>Status</th><th>Client</th><th>Burn</th>
+            <th class="num">Available</th><th class="num">Used</th><th class="num">Left</th>
+            <th class="num">Out of scope</th><th>Pace</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="board-empty" hidden>No retainers yet. Add one under <strong>Retainers &amp; scope</strong>, then log work against it.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="board-export" href="api/board.csv">Download this month</a>
+    </div>
+    <p class="note">Over-burned clients come first, then the ones on pace to go over, then the rest by how much of the retainer is gone. <strong>Used</strong> leaves out work already invoiced on a signed change order, because the client paid for that separately. Hours and money are never added across currencies.</p>
+  </section>
+
+  <!-- ───────── one client ───────── -->
+  <section class="card panel" id="panel-client" hidden>
+    <div class="field">
+      <label for="client">Client</label>
+      <select id="client"></select>
+    </div>
+    <div id="client-body"></div>
+  </section>
+
+  <!-- ───────── log work ───────── -->
+  <section class="card panel" id="panel-log" hidden>
+    <h2>Log work</h2>
+    <form id="log-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="l-client">Client</label>
+          <select id="l-client" required></select>
+        </div>
+        <div class="field">
+          <label for="l-date">Day</label>
+          <div class="inp"><input type="date" id="l-date" required></div>
+        </div>
+        <div class="field">
+          <label for="l-minutes">How long <span class="hint">1h 30m, 1.5, 90m, 1:30</span></label>
+          <div class="inp"><input type="text" id="l-minutes" required placeholder="1h 30m"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="l-scope">Against which part of the agreement? <span class="hint">leave blank if it is not in the agreement — that is the whole point</span></label>
+          <select id="l-scope"></select>
+        </div>
+        <div class="field">
+          <label for="l-task">What was done <span class="hint">this wording goes on the change order</span></label>
+          <div class="inp"><input type="text" id="l-task" required placeholder="Landing page rebuild"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="l-who">Who <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="l-who"></div>
+        </div>
+        <div class="field">
+          <label for="l-note">Note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="l-note"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="l-billed"> Already invoiced on a signed change order <span class="hint">leaves it out of the retainer burn and out of the creep</span></label>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="l-save">Log it</button>
+        <button class="btn ghost" type="button" id="l-reset">Clear the form</button>
+      </div>
+      <input type="hidden" id="l-id">
+    </form>
+
+    <h3 class="sub">This month's log</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="log-table">
+        <thead><tr><th>Day</th><th>Client</th><th>Scope</th><th>What was done</th><th class="num">Time</th><th>Who</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="log-empty" hidden>Nothing logged for this month yet.</p>
+  </section>
+
+  <!-- ───────── change order ───────── -->
+  <section class="card panel" id="panel-order" hidden>
+    <h2>Change order</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="o-client">Client</label>
+        <select id="o-client"></select>
+      </div>
+      <div class="field">
+        <label for="o-rate">Price it at <span class="hint">per hour; blank uses the client's change-order rate</span></label>
+        <div class="inp has-pre"><span class="pre" id="o-rate-symbol">₹</span><input type="text" id="o-rate" placeholder="3500"></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="o-run">Draft it</button>
+      <a class="btn ghost" id="o-download" href="api/change-order.txt">Download as text</a>
+      <button class="btn ghost" type="button" id="o-print">Print it</button>
+    </div>
+    <div id="order-body"></div>
+  </section>
+
+  <!-- ───────── retainers and scope ───────── -->
+  <section class="card panel" id="panel-clients" hidden>
+    <h2>Retainers and what each one covers</h2>
+    <form id="retainer-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="r-client">Client <span class="hint">type an existing name to edit that retainer</span></label>
+          <div class="inp"><input type="text" id="r-client" required></div>
+        </div>
+        <div class="field">
+          <label for="r-currency">Currency</label>
+          <select id="r-currency"></select>
+        </div>
+        <div class="field">
+          <label for="r-basis">Contracted in</label>
+          <select id="r-basis">
+            <option value="hours">Hours a month</option>
+            <option value="fee">A fee a month</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field" id="r-hours-field">
+          <label for="r-hours">Hours a month <span class="hint">40, or 40h 30m</span></label>
+          <div class="inp"><input type="text" id="r-hours" placeholder="40"></div>
+        </div>
+        <div class="field" id="r-fee-field" hidden>
+          <label for="r-fee">Fee a month</label>
+          <div class="inp has-pre"><span class="pre r-symbol">₹</span><input type="text" id="r-fee" placeholder="100000"></div>
+        </div>
+        <div class="field">
+          <label for="r-rate">Charge-out rate an hour <span class="hint">what an hour of your time is worth</span></label>
+          <div class="inp has-pre"><span class="pre r-symbol">₹</span><input type="text" id="r-rate" placeholder="2500"></div>
+        </div>
+        <div class="field">
+          <label for="r-corate">Change-order rate an hour <span class="hint">blank = the same as above</span></label>
+          <div class="inp has-pre"><span class="pre r-symbol">₹</span><input type="text" id="r-corate" placeholder="3500"></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="r-starts">Starts on</label>
+          <div class="inp"><input type="date" id="r-starts"></div>
+        </div>
+        <div class="field">
+          <label for="r-ends">Ends on <span class="hint">blank if open-ended</span></label>
+          <div class="inp"><input type="date" id="r-ends"></div>
+        </div>
+        <div class="field">
+          <label for="r-cap">Rollover cap <span class="hint">most unused time that can carry; blank = no cap</span></label>
+          <div class="inp"><input type="text" id="r-cap" placeholder="10h"></div>
+        </div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="r-prorate"> Charge a part month pro rata <span class="hint">off = a month the retainer starts or ends in is charged in full</span></label>
+        <label><input type="checkbox" id="r-rollover"> Unused time rolls into next month</label>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="r-watch">Mention it at <span class="hint">% of the retainer spent out of scope</span></label>
+          <div class="inp"><input type="number" id="r-watch" min="0" max="100" step="1"></div>
+        </div>
+        <div class="field">
+          <label for="r-flag">Raise a change order at <span class="hint">% of the retainer spent out of scope</span></label>
+          <div class="inp"><input type="number" id="r-flag" min="0" max="100" step="1"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">What the retainer covers</h3>
+      <p class="hint">One line per thing the agreement includes. An allowance is optional: leave it blank for an inclusion with no ceiling, set one for "two rounds of revisions" so the third round shows up as creep. Work logged against none of these lines is out of scope.</p>
+      <div id="scope-rows"></div>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="scope-add">Add a scope item</button>
+      </div>
+
+      <div class="field">
+        <label for="r-note">Note <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="r-note"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save the retainer</button>
+        <button class="btn ghost" type="button" id="r-reset">Clear the form</button>
+        <button class="btn ghost" type="button" id="r-delete" hidden>Remove this client</button>
+      </div>
+    </form>
+
+    <h3 class="sub">On the register</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="retainer-table">
+        <thead><tr><th>Client</th><th>Contracted</th><th>Rate</th><th>Scope items</th><th>Rollover</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="retainer-empty" hidden>No retainers yet.</p>
+  </section>
+
+  <!-- ───────── data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Data</h2>
+    <form id="agency-form" autocomplete="off">
+      <div class="field">
+        <label for="a-name">Your agency's name <span class="hint">signs the change-order drafts</span></label>
+        <div class="inp"><input type="text" id="a-name"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+
+    <h3 class="sub">The work log, in and out</h3>
+    <p class="hint">The columns are <code>date, client, scope, task, minutes, who, billed, note</code>. An <code>hours</code> column is read as hours; a <code>minutes</code> column as minutes. A row that cannot be used produces a warning naming the line in your file, and the rest still imports.</p>
+    <div class="btnrow">
+      <a class="btn ghost" href="api/worklog.csv">Download the work log</a>
+      <label class="btn ghost" for="import-file">Import a CSV</label>
+      <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="toggles">
+      <label><input type="radio" name="import-mode" value="merge" checked> Add to what is there</label>
+      <label><input type="radio" name="import-mode" value="replace"> Replace the whole work log</label>
+    </div>
+    <div id="import-report"></div>
+
+    <h3 class="sub">Where it is kept</h3>
+    <p class="note" id="data-file-full"></p>
+    <p class="note">One JSON file holding your retainers, your scope, your work log and your rates. It is written with owner-only permissions and written atomically, so an interrupted write cannot corrupt what you had. Back it up by copying that one file. Nothing leaves your machine: the interface is embedded in the binary, the tool binds to the loopback address, and it makes no outbound network call of any kind.</p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/retainer-burn-scope-creep-meter/">About this tool</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

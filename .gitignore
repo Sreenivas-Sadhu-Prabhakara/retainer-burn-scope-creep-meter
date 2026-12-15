@@ -1,0 +1,21 @@
+# the built binary
+/retainer-burn-scope-creep-meter
+/retainer-burn-scope-creep-meter.exe
+
+# the register — these are a client list, a rate card and everybody's hours.
+# never commit them.
+*-data.json
+*-data.json.tmp-*
+work-log.csv
+retainer-burn.csv
+change-order.txt
+
+# scratch space for this build
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
